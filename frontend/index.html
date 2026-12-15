@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7" id="metaTema">
+<meta name="description" content="Aplikasi keuangan organisasi: catat transaksi, rekening, utang-piutang, dan laporan.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kantong">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=1.0.0">
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Kantong kita</title>
+  
+
+</head>
+<body>
+
+<!-- ======================= LAYAR KUNCI (PIN) ======================= -->
+<div id="kunci">
+  <div class="kunci-langit" aria-hidden="true">
+    <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
+  </div>
+  <div class="kunci-in">
+    <div class="kunci-sapa" id="kunciSapa"></div>
+    <span class="kunci-tgl" id="kunciTgl"></span>
+    <div class="kunci-logo-wrap">
+      <svg class="kunci-cincin" id="cincin" viewBox="0 0 100 100" aria-hidden="true">
+        <defs><linearGradient id="gradCincin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ak)"/><stop offset="1" style="stop-color:var(--ak-2)"/></linearGradient></defs>
+        <circle class="c-dasar" cx="50" cy="50" r="46"/><circle class="c-isi" id="cincinIsi" cx="50" cy="50" r="46"/>
+      </svg>
+      <div class="kunci-logo" id="kunciLogo"></div>
+      <div class="ledak" id="ledak"></div>
+    </div>
+    <h1 class="kunci-judul" id="kunciJudul">Kantong kita</h1>
+    <p class="kunci-sub" id="kunciSub">Masuk ke akun Anda</p>
+    <p class="kunci-kutip" id="kunciKutip"></p>
+
+    <div class="kunci-pesan" id="kunciPesan"></div>
+
+    <form class="login-form" id="loginForm" novalidate>
+      <div class="login-kolom" id="lgNamaWrap" hidden>
+        <input type="text" id="lgNama" placeholder="Nama lengkap" autocomplete="name" maxlength="60">
+      </div>
+      <div class="login-kolom">
+        <input type="text" id="lgUser" placeholder="Nama pengguna" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40">
+      </div>
+      <div class="login-kolom">
+        <input type="password" id="lgSandi" placeholder="Kata sandi" autocomplete="current-password" maxlength="64">
+        <button type="button" class="lg-lihat" id="lgLihat" aria-label="Tampilkan kata sandi"></button>
+      </div>
+      <button class="btn utama besar blok" type="submit" id="lgMasuk">Masuk</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============================ APLIKASI =========================== -->
+<div id="app">
+
+  <!-- Sidebar (desktop) -->
+  <aside class="sisi">
+    <div class="sisi-merek">
+      <div class="merek-ikon" id="merekIkon"></div>
+      <div class="merek-tx">
+        <b id="merekNama">Kantong kita</b>
+        <span id="merekSub">Keuangan Organisasi</span>
+      </div>
+    </div>
+    <nav class="sisi-nav" id="sisiNav"></nav>
+    <div class="sisi-kaki">
+      <div>By Tools Mantuls</div>
+      <span id="sbVersi">v—</span>
+      <button class="btn polos kecil" onclick="App.kunciSekarang()">Kunci</button>
+    </div>
+  </aside>
+
+  <!-- Bilah atas -->
+  <header class="topbar" id="topbar">
+    <div class="kiri" id="topKiri"></div>
+    <h1 id="topJudul">Beranda</h1>
+    <div class="kanan"><span class="tanda-sinkron" id="tandaSinkron" title="Menyimpan ke server…"><i></i>Menyimpan</span><div class="kanan-isi" id="topKanan"></div></div>
+  </header>
+
+  <div class="judul-besar" id="judulBesar">
+    <h2 id="jbTeks">Beranda</h2>
+    <p id="jbSub"></p>
+  </div>
+
+  <main id="isi">
+    <div class="memuat"><div class="spin"></div><span>Menyiapkan…</span></div>
+  </main>
+
+  <!-- Bilah tab (mobile) -->
+  <nav class="tabbar" id="tabbar"></nav>
+</div>
+
+<div id="toast-wrap"></div>
+<div class="tip" id="tip"></div>
+
+
+<!-- Inti -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Layar -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="config.js?v=1.0.0"></script>
+<script src="js/api.js?v=1.0.0" defer></script>
+<script src="js/nav-history.js?v=1.0.0" defer></script>
+<script src="js/pwa.js?v=1.0.0" defer></script>
+<script src="js/app.js?v=1.0.0" defer></script>
+</body>
+</html>
